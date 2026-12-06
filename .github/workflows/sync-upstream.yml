@@ -1,0 +1,32 @@
+name: sync-upstream
+
+on:
+  schedule:
+    - cron: '17 20 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出 fork
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 合并上游
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git remote add upstream https://github.com/jax861003/BCFIP.git
+          git fetch upstream
+          if git merge -X theirs --no-edit upstream/main; then
+            git push
+            echo "同步完成。"
+          else
+            git merge --abort
+            echo "合并失败，已回滚，本周跳过。"
+          fi
