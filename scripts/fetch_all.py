@@ -261,6 +261,31 @@ def fmt_ip(ip):
         return f"[{ip}]"
     return ip
 
+# YAML 1.1 会把 true/false/yes/no/on/off、纯数字解析成 bool/int：
+# 若这类“host”原样进入订阅，Clash/Mihomo 会报 `server` 类型错误导致整条订阅无法导入。
+# 上游也曾把 HTML 页面碎片（CSS 类名、标签词）当成 host 混入（如 true:443、22:443），一并挡掉。
+_BOOL_WORDS = {"true", "false", "yes", "no", "on", "off", "y", "n", "null", "~"}
+_FILE_TLDS = {"css", "js", "mjs", "html", "htm", "json", "xml", "png", "jpg",
+              "jpeg", "gif", "svg", "ico", "map", "txt", "md", "php", "asp",
+              "aspx", "jsp", "woff", "woff2", "ttf", "otf", "eot"}
+_DOMAIN_RE = re.compile(r"^(?=.{1,253}$)(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$")
+
+def valid_host(host):
+    """订阅 host 必须是真实公网 IP 或域名；其余一律丢弃。"""
+    host = (host or "").strip().strip("[]")
+    if not host or host.lower() in _BOOL_WORDS:
+        return False
+    try:
+        ipaddress.ip_address(host)
+        return valid_ip(host)  # 是 IP：仅接受公网地址
+    except ValueError:
+        pass
+    if not _DOMAIN_RE.match(host):
+        return False
+    if host.rsplit(".", 1)[-1].lower() in _FILE_TLDS:
+        return False
+    return True
+
 # ---------------------------------------------------------------- 节点（API 源用，输出不带项目品牌）
 class Node:
     __slots__ = ("ip", "port", "region", "isp")
@@ -298,6 +323,8 @@ def parse_raw_lines(text):
         if not m:
             continue
         ip, port = m.group(1), m.group(2)
+        if not valid_host(ip) or not 1 <= int(port) <= 65535:
+            continue
         out.append((ip.strip("[]"), port, normalize_region(remark), match_isp(remark)))
     return out
 
@@ -581,6 +608,9 @@ def _decode_vless_sub(raw, host):
         addr = m.group(1)
         if not re.match(r"^\[?[0-9a-zA-Z\.\-]+\]?:\d+$", addr):
             continue
+        _hm = re.match(r"^\[?([0-9a-zA-Z\.\-:]+)\]?:(\d+)$", addr)
+        if not _hm or not valid_host(_hm.group(1)):
+            continue
         remark = ""
         rm = re.search(r"#(.+)$", line)
         if rm:
@@ -686,6 +716,10 @@ def main():
             # 统一为 (ip, port, region, isp) 列表，再重写为 QNAir 统一格式
             if src["type"] in ("raw", "mia", "probesub"):
                 nodes = parse_raw_lines(result)
+                _raw_n = sum(1 for _ln in (result or "").splitlines()
+                             if _ln.strip() and not _ln.strip().startswith("#"))
+                if _raw_n > len(nodes):
+                    print(f"       过滤无效行 {_raw_n - len(nodes)} 条（非公网 IP/域名）")
             else:
                 if not result:
                     raise RuntimeError("抓取结果为空")
