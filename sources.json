@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-08T09:39:16.068484+08:00",
-  "generated_compact": "12-08 09:39",
+  "generated_at": "2026-12-08T15:41:55.222306+08:00",
+  "generated_compact": "12-08 15:41",
   "fresh_hours": 24,
-  "total_entries": 652,
+  "total_entries": 626,
   "active_sources": 17,
   "total_sources": 19,
   "format": "IP:PORT#QNAir丨归属地(未知则运营商)丨上游标识丨序号(001起)",
@@ -14,7 +14,7 @@
       "path": "cmliu/all.txt",
       "entries": 20,
       "active": true,
-      "last_updated": "2026-12-08T09:38:56.731514+08:00"
+      "last_updated": "2026-12-08T15:41:36.152056+08:00"
     },
     {
       "name": "cmliu2",
@@ -23,7 +23,7 @@
       "path": "cmliu2/all.txt",
       "entries": 19,
       "active": true,
-      "last_updated": "2026-12-08T09:38:56.858062+08:00"
+      "last_updated": "2026-12-08T15:41:36.311094+08:00"
     },
     {
       "name": "luoli",
@@ -32,7 +32,7 @@
       "path": "luoli/all.txt",
       "entries": 32,
       "active": true,
-      "last_updated": "2026-12-08T09:38:59.687021+08:00"
+      "last_updated": "2026-12-08T15:41:37.083815+08:00"
     },
     {
       "name": "lzj",
@@ -41,16 +41,16 @@
       "path": "lzj/all.txt",
       "entries": 45,
       "active": true,
-      "last_updated": "2026-12-08T09:39:00.053253+08:00"
+      "last_updated": "2026-12-08T15:41:37.289798+08:00"
     },
     {
       "name": "mia",
       "label": "Mia",
       "code": "MIA",
       "path": "mia/all.txt",
-      "entries": 24,
+      "entries": 18,
       "active": true,
-      "last_updated": "2026-12-08T09:39:00.136553+08:00"
+      "last_updated": "2026-12-08T15:41:37.424378+08:00"
     },
     {
       "name": "cfyes",
@@ -59,7 +59,7 @@
       "path": "cfyes/all.txt",
       "entries": 30,
       "active": true,
-      "last_updated": "2026-12-08T09:39:03.457308+08:00"
+      "last_updated": "2026-12-08T15:41:40.547804+08:00"
     },
     {
       "name": "vvhan",
@@ -77,7 +77,7 @@
       "path": "wetest/all.txt",
       "entries": 15,
       "active": true,
-      "last_updated": "2026-12-08T09:39:04.243851+08:00"
+      "last_updated": "2026-12-08T15:41:41.227548+08:00"
     },
     {
       "name": "uouin",
@@ -86,7 +86,7 @@
       "path": "uouin/all.txt",
       "entries": 40,
       "active": true,
-      "last_updated": "2026-12-08T09:39:06.311244+08:00"
+      "last_updated": "2026-12-08T15:41:42.769411+08:00"
     },
     {
       "name": "nirevil",
@@ -95,7 +95,7 @@
       "path": "nirevil/all.txt",
       "entries": 40,
       "active": true,
-      "last_updated": "2026-12-08T09:39:06.474242+08:00"
+      "last_updated": "2026-12-08T15:41:43.060528+08:00"
     },
     {
       "name": "gslege",
@@ -104,25 +104,25 @@
       "path": "gslege/all.txt",
       "entries": 107,
       "active": true,
-      "last_updated": "2026-12-08T09:39:06.941549+08:00"
+      "last_updated": "2026-12-08T15:41:44.530905+08:00"
     },
     {
       "name": "zhixuanwang",
       "label": "ZhiXuan",
       "code": "ZX",
       "path": "zhixuanwang/all.txt",
-      "entries": 10,
+      "entries": 1,
       "active": true,
-      "last_updated": "2026-12-08T09:39:07.009346+08:00"
+      "last_updated": "2026-12-08T15:41:44.644762+08:00"
     },
     {
       "name": "s5gy",
       "label": "S5公益",
       "code": "S5",
       "path": "s5gy/all.txt",
-      "entries": 115,
+      "entries": 101,
       "active": true,
-      "last_updated": "2026-12-08T09:39:07.372571+08:00"
+      "last_updated": "2026-12-08T15:41:45.752824+08:00"
     },
     {
       "name": "moistr",
@@ -131,7 +131,7 @@
       "path": "moistr/all.txt",
       "entries": 32,
       "active": true,
-      "last_updated": "2026-12-08T09:39:08.022811+08:00"
+      "last_updated": "2026-12-08T15:41:46.201568+08:00"
     },
     {
       "name": "chili",
@@ -140,7 +140,7 @@
       "path": "chili/all.txt",
       "entries": 23,
       "active": true,
-      "last_updated": "2026-12-08T09:39:08.335167+08:00"
+      "last_updated": "2026-12-08T15:41:46.361617+08:00"
     },
     {
       "name": "kristi",
@@ -149,7 +149,7 @@
       "path": "kristi/all.txt",
       "entries": 35,
       "active": true,
-      "last_updated": "2026-12-08T09:39:10.050796+08:00"
+      "last_updated": "2026-12-08T15:41:47.027300+08:00"
     },
     {
       "name": "zrf",
@@ -158,16 +158,16 @@
       "path": "zrf/all.txt",
       "entries": 44,
       "active": true,
-      "last_updated": "2026-12-08T09:39:12.660772+08:00"
+      "last_updated": "2026-12-08T15:41:48.994392+08:00"
     },
     {
       "name": "danfeng",
       "label": "DanFeng",
       "code": "DF",
       "path": "danfeng/all.txt",
-      "entries": 21,
+      "entries": 24,
       "active": true,
-      "last_updated": "2026-12-08T09:39:14.029759+08:00"
+      "last_updated": "2026-12-08T15:41:50.066788+08:00"
     },
     {
       "name": "tiancheng",
